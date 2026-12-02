@@ -256,7 +256,7 @@ function fit(){const H=parseInt(getComputedStyle(app).getPropertyValue('--H'));
  if(MOB){/* 실제 폰: 측정값에 의존하지 않음. wrap을 화면 전체(fixed inset 0)에 고정하고, 앱 디자인의 '아래쪽'을 화면 아래에 붙임.
    → 버튼/탭바는 절대 안 잘리고, 위쪽은 가짜 상태바(9:41) 영역부터 실제 상태바 뒤로 숨겨짐 */
   /* iOS 홈 화면 앱(상태바 투명)은 innerHeight를 상태바만큼(59) 짧게 알려주지만 실제로는 화면 전체에 그려짐 → 실제 화면 높이 사용 */
-  const SH=(window.screen&&window.screen.height)||innerHeight,Ht=STANDALONE?Math.max(innerHeight,SH):innerHeight;
+  const PH={375:812,390:844,393:852,402:874,414:896,428:926,430:932,440:956}[innerWidth]||0,SH=(window.screen&&window.screen.height)||0,Ht=STANDALONE?Math.max(innerHeight,SH,PH):innerHeight;
   const k=innerWidth/393,need=H-Ht/k;
   wrap.style.cssText='position:fixed;left:0;top:0;right:0;margin:0;overflow:hidden;height:'+Ht+'px';
   if(need<=80){/* 홈 화면 앱·일반 화면: 아래 기준 */
@@ -267,7 +267,7 @@ function fit(){const H=parseInt(getComputedStyle(app).getPropertyValue('--H'));
     app.style.position='absolute';app.style.left='0';app.style.bottom='auto';app.style.top='0';app.style.transformOrigin='0 0';app.style.transform=`translateY(${-50*k}px) scale(${k})`;
     document.documentElement.style.overflowY=document.body.style.overflowY='auto';
   }
-  if(/debug/.test(location.search)){let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;background:#ff0;color:#000;font:12px monospace;padding:4px 6px;border-radius:4px';document.body.appendChild(d)}const wr=wrap.getBoundingClientRect();d.textContent=`v11 iw${innerWidth} ih${innerHeight} sh${SH} sa${STANDALONE} wrapH${Math.round(wr.height)} need${Math.round(need)}`}
+  if(/debug/.test(location.search)){let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;background:#ff0;color:#000;font:12px monospace;padding:4px 6px;border-radius:4px';document.body.appendChild(d)}const wr=wrap.getBoundingClientRect();d.textContent=`v12 iw${innerWidth} ih${innerHeight} sh${SH} ph${PH} sa${STANDALONE} wrapH${Math.round(wr.height)} need${Math.round(need)}`}
   return}
  const k=Math.min(innerWidth/393,innerHeight/H);app.style.transform=`scale(${k})`;wrap.style.width=393*k+'px';wrap.style.height=H*k+'px';wrap.style.marginTop=Math.max(0,(innerHeight-H*k)/2)+'px'}
 addEventListener('resize',fit);try{visualViewport.addEventListener('resize',fit)}catch(e){};(()=>{let n=0;const t=setInterval(()=>{fit();if(++n>12)clearInterval(t)},250)})();addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',()=>setTimeout(fit,50));setTimeout(fit,400);setTimeout(fit,1200);
